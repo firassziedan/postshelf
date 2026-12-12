@@ -1,0 +1,61 @@
+# Checks every push to main and every pull request:
+# - check:  typecheck, the whole test suite and the web build (npm run check), on Node 26
+# - docker: builds the image with Compose, starts it, waits for its health check, asks it over the published port,
+#           then stops it and makes sure it stopped cleanly. Nothing is pushed anywhere.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.x
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker compose build
+      # ./data and ./media do not exist yet, so Docker creates them as root: the entrypoint has to hand them to the
+      # server's user (the runner's own uid is not 1000), as on a Linux host.
+      - name: Start it and wait until it is healthy
+        run: docker compose up -d --wait --wait-timeout 120
+      - name: Answer on the published port
+        run: |
+          curl -fsS http://127.0.0.1:4317/api/health
+          curl -fsS -o /dev/null http://127.0.0.1:4317/
+      - name: Stop it cleanly
+        run: |
+          docker compose stop
+          test "$(docker inspect -f '{{.State.ExitCode}}' postshelf-postshelf-1)" = 0
+          # The server lets go of the library's lock file when it stops (data/ is owner-only, hence sudo).
+          sudo test ! -e data/server.lock
+      - name: Logs
+        if: always()
+        run: docker compose logs --no-color
+      - name: Clean up
+        if: always()
+        run: docker compose down

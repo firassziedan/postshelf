@@ -1,0 +1,35 @@
+name: Feature request
+description: An idea to make PostShelf more useful.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. PostShelf stays local-first and never adds write actions on Instagram (like, follow, save,
+        comment) or new Instagram traffic from the server. See CONTRIBUTING.md for the ground rules.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe what you are trying to do, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: The change you have in mind. Sketches and examples are welcome (made-up data only, please).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues for a similar request.
+          required: true
+        - label: This does not need PostShelf to send more requests to Instagram, or to change anything on Instagram.

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>PostShelf Bridge</title>
+    <style>
+      :root {
+        --text: #18181b;
+        --muted: #52525b;
+        --line: #d4d4d8;
+        --field: #ffffff;
+        --page: #fafafa;
+        --accent: #2563eb;
+        --good: #15803d;
+        --bad: #b91c1c;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #f4f4f5;
+          --muted: #a1a1aa;
+          --line: #3f3f46;
+          --field: #18181b;
+          --page: #09090b;
+          --accent: #60a5fa;
+          --good: #4ade80;
+          --bad: #f87171;
+        }
+      }
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px 16px 16px;
+        background: var(--page);
+        color: var(--text);
+        font: 13px/1.45 system-ui, -apple-system, sans-serif;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 15px;
+      }
+      p {
+        margin: 0 0 8px;
+      }
+      .status {
+        font-weight: 600;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 12px;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--field);
+        color: var(--text);
+        font: inherit;
+      }
+      input:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        margin: 12px 0 10px;
+      }
+      button {
+        padding: 6px 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--field);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: #ffffff;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .result.ok {
+        color: var(--good);
+      }
+      .result.bad {
+        color: var(--bad);
+      }
+      hr {
+        margin: 12px 0 10px;
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>PostShelf Bridge</h1>
+    <p id="status" class="status" role="status">Checking…</p>
+    <p id="detail" class="muted"></p>
+
+    <form id="pair-form" novalidate>
+      <label for="port">Dashboard port</label>
+      <input id="port" name="port" type="text" inputmode="numeric" value="4317" autocomplete="off" spellcheck="false" />
+      <label for="code">Pairing code</label>
+      <input id="code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="From the dashboard's Settings" />
+      <div class="buttons">
+        <button id="pair" class="primary" type="submit">Pair</button>
+        <button id="forget" type="button">Forget</button>
+      </div>
+    </form>
+    <p id="result" class="result" role="alert"></p>
+    <p id="hint" class="muted small"></p>
+
+    <hr />
+    <p class="muted small">
+      Read-only. PostShelf Bridge reads only your saved posts and post info, one request at a time, when your dashboard asks.
+      It never likes, saves, follows or posts anything, and your Instagram cookies never leave Chrome.
+    </p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

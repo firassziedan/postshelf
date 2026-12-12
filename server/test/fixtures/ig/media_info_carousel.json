@@ -1,0 +1,71 @@
+{
+  "items": [
+    {
+      "taken_at": 1761264000,
+      "pk": 3522222222222222223,
+      "id": "3522222222222222223_61000000002",
+      "code": "DDhcnMXiuOP",
+      "media_type": 8,
+      "product_type": "carousel_container",
+      "original_width": 1080,
+      "original_height": 1350,
+      "carousel_media_count": 3,
+      "carousel_media": [
+        {
+          "pk": 3503121234567890201,
+          "id": "3503121234567890201_61000000002",
+          "media_type": 1,
+          "original_width": 1080,
+          "original_height": 1350,
+          "image_versions2": {
+            "candidates": [
+              { "width": 1080, "height": 1350, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8001_1080.jpg?stp=dst-jpg_e35&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D1&_nc_sid=ccc333" },
+              { "width": 640, "height": 800, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8001_640.jpg?stp=dst-jpg_e35_s640x640&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D2&_nc_sid=ccc333" }
+            ]
+          }
+        },
+        {
+          "pk": 3503121234567890202,
+          "id": "3503121234567890202_61000000002",
+          "media_type": 2,
+          "original_width": 1080,
+          "original_height": 1350,
+          "video_duration": 7.5,
+          "image_versions2": {
+            "candidates": [
+              { "width": 1080, "height": 1350, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8002_1080.jpg?stp=dst-jpg_e15&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D3&_nc_sid=ccc333" },
+              { "width": 320, "height": 400, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8002_320.jpg?stp=dst-jpg_e15_s320x320&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D4&_nc_sid=ccc333" }
+            ]
+          },
+          "video_versions": [
+            { "type": 101, "width": 1080, "height": 1350, "url": "https://scontent-fra5-2.cdninstagram.com/v/t50.2886-16/8002_v1080.mp4?_nc_cat=101&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720CFFF&_nc_sid=ddd444" },
+            { "type": 102, "width": 640, "height": 800, "url": "https://scontent-fra5-2.cdninstagram.com/v/t50.2886-16/8002_v640.mp4?_nc_cat=101&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D5&_nc_sid=ddd444" }
+          ]
+        },
+        {
+          "pk": 3503121234567890203,
+          "id": "3503121234567890203_61000000002",
+          "media_type": 1,
+          "original_width": 1080,
+          "original_height": 1080,
+          "image_versions2": {
+            "candidates": [
+              { "width": 750, "height": 750, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8003_750.jpg?stp=dst-jpg_e35_s750x750&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D6&_nc_sid=ccc333" },
+              { "width": 1080, "height": 1080, "url": "https://scontent-fra5-2.cdninstagram.com/v/t51.2885-15/8003_1080.jpg?stp=dst-jpg_e35&_nc_ht=scontent-fra5-2.cdninstagram.com&oe=6720D0D7&_nc_sid=ccc333" }
+            ]
+          }
+        }
+      ],
+      "user": {
+        "pk": 61000000002,
+        "username": "demo_gallery",
+        "full_name": "",
+        "is_private": false
+      },
+      "caption": { "text": "Three slides, made up for a test." }
+    }
+  ],
+  "num_results": 1,
+  "more_available": false,
+  "status": "ok"
+}

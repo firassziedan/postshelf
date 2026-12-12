@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `dark` class on <html> (set before first paint by index.html, toggled by AppShell). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours are named by role and switch with the theme, so components never need `dark:` variants. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-glass: var(--glass);
+  /* The logo's gradient, for the one primary action on a page (Triage). White text on it meets AA at both ends. */
+  --color-brand-from: var(--brand-from);
+  --color-brand-to: var(--brand-to);
+
+  --shadow-pop: 0 1px 2px hsl(var(--shadow-color) / 0.08), 0 8px 24px -6px hsl(var(--shadow-color) / 0.22);
+  --shadow-float: 0 2px 6px hsl(var(--shadow-color) / 0.12), 0 24px 56px -12px hsl(var(--shadow-color) / 0.45);
+
+  --animate-toast-in: toast-in 180ms ease-out;
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  --animate-popup-in: popup-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes popup-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98) translateY(0.5rem);
+    }
+  }
+
+  --animate-scrim-in: scrim-in 160ms ease-out;
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+ * The palette: graphite surfaces that step up in light as they come forward (canvas → surface → raised), hairline
+ * borders, and one violet accent. Text pairs meet WCAG AA in both themes: fg and muted on canvas, surface and raised;
+ * on-accent on accent. The light theme's success and danger are deep enough to meet it too where they carry meaning:
+ * as text on surface and canvas, under canvas-coloured text (the pressed Watched button, Delete), and danger on its own
+ * 15% tint (the Removed badges), over surface and over canvas (Triage). The posts' own thumbnails are the colour of the
+ * page, so the chrome stays quiet.
+ */
+:root {
+  color-scheme: light;
+  --canvas: #f5f5f7;
+  --surface: #ffffff;
+  --raised: #ececf1;
+  --line: #e1e1e8;
+  --fg: #111116;
+  --muted: #5c5c6b;
+  --accent: #5b47f0;
+  --on-accent: #ffffff;
+  --success: #0f7a3a;
+  --danger: #b91c1c;
+  --warning: #b45f06;
+  --glass: rgb(255 255 255 / 0.78);
+  --brand-from: #6247f5;
+  --brand-to: #a63ad4;
+  --shadow-color: 230 15% 30%;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #111114;
+  --raised: #1c1c21;
+  --line: #26262d;
+  --fg: #f3f3f6;
+  --muted: #a0a0ad;
+  --accent: #a596ff;
+  --on-accent: #120c2e;
+  --success: #3ddc84;
+  --danger: #ff6b6b;
+  --warning: #fbbf24;
+  --glass: rgb(17 17 20 / 0.72);
+  --shadow-color: 0 0% 0%;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--fg);
+  font-family:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, 'Geeza Pro',
+    'Noto Sans Arabic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: color-mix(in oklab, var(--accent) 35%, transparent);
+}
+
+/* A soft violet light behind a page that stands alone (the lock screen), from the logo's gradient. */
+.brand-glow {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, color-mix(in oklab, var(--brand-from) 22%, transparent), transparent 70%),
+    radial-gradient(40rem 24rem at 85% 110%, color-mix(in oklab, var(--brand-to) 14%, transparent), transparent 70%);
+}
+
+/*
+ * Thin scrollbars that take the theme's colours, rather than the system's bright grey track. In the base layer, so a
+ * utility still wins: a bare rule outranks every layer, and would show a bar the bulk bar's actions hide on purpose.
+ */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted) 45%, transparent) transparent;
+  }
+}
+
+/*
+ * A tap on something to press is only a tap: Safari does not wait to see whether it is the start of a double-tap zoom,
+ * so quick repeated taps (Next, Next; a tile's watched button) are each a press and never zoom the fixed-height page.
+ * Pinch zoom still works. In the base layer, so a utility (`touch-pan-y`) still overrides it.
+ */
+@layer base {
+  a,
+  button,
+  label,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}
+
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+select:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
+/* Every press gives way a little, as a touch screen's does (skipped when motion is reduced). */
+@media (prefers-reduced-motion: no-preference) {
+  button:not(:disabled):active,
+  a.pressable:active {
+    transform: scale(0.97);
+  }
+  button,
+  a.pressable {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/*
+ * On a touch screen an icon button is at least 44×44 px to tap (M4), however small it is drawn: an invisible box,
+ * centered on it, takes the taps around it. It makes the button `position: relative`, so it is not for a button that is
+ * positioned itself (absolute or fixed).
+ */
+@utility tap-target {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/*
+ * Safari zooms the page in when a field under 16 px takes focus, and does not zoom back out. So on a phone (below 48rem,
+ * Tailwind's max-md) every field is 16 px. Outside any layer, so it wins over the `text-sm`/`text-xs` utilities. It sets
+ * exactly 16 px, so it also wins over a larger one (`text-lg`): a field meant to be larger on a phone needs a rule of its
+ * own here. (`max(16px, 1em)` would not help: in `font-size`, `em` is the parent's size, not the field's own.)
+ */
+@media (width < 48rem) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,77 @@
+name: Bug report
+description: Something in PostShelf does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove anything personal first: account names, captions, post links, exports
+        and screenshots of your own library. The demo library (`npm run demo`) is a good way to show a problem.
+
+        Found a security issue? Do not file it here; follow SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Import page
+        2. Drop the export ZIP
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run PostShelf?
+      options:
+        - Docker (docker compose)
+        - Docker (docker run)
+        - npm start
+        - npm run start:lan
+        - npm run dev
+        - npm run demo
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PostShelf version or commit
+      placeholder: 0.1.0, or the output of `git rev-parse --short HEAD`
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11 ...
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version (not needed for Docker)
+      placeholder: output of `node --version`
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131, Safari 18 ...
+  - type: dropdown
+    id: bridge
+    attributes:
+      label: Is PostShelf Bridge paired?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages and server log
+      description: The message on screen, and the relevant lines of the server's log (`docker compose logs postshelf` with Docker). Remove anything personal.
+      render: text

@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "taken_at": 1761350400,
+      "pk": 3511111111111111111,
+      "id": "3511111111111111111_61000000001",
+      "code": "DC5-PPwtHHH",
+      "media_type": 2,
+      "product_type": "clips",
+      "original_width": 720,
+      "original_height": 1280,
+      "video_duration": 23.4,
+      "image_versions2": {
+        "candidates": [
+          { "width": 1080, "height": 1920, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_1080.jpg?stp=dst-jpg_e15_p1080x1920&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720C3D4&_nc_sid=aaa111" },
+          { "width": 480, "height": 853, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_480.jpg?stp=dst-jpg_e15_p480x480&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720B2C3&_nc_sid=aaa111" },
+          { "width": 240, "height": 426, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_240.jpg?stp=dst-jpg_e15_p240x240&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720A0A0&_nc_sid=aaa111" },
+          { "width": 360, "height": 640, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_360.jpg?stp=dst-jpg_e15_p360x360&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720B1B2&_nc_sid=aaa111" }
+        ]
+      },
+      "video_versions": [
+        { "type": 102, "width": 480, "height": 854, "url": "https://scontent-fra5-1.cdninstagram.com/v/t50.2886-16/9001_v480.mp4?_nc_cat=100&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720B9B9&_nc_sid=bbb222" },
+        { "type": 101, "width": 720, "height": 1280, "url": "https://scontent-fra5-1.cdninstagram.com/v/t50.2886-16/9001_v720.mp4?_nc_cat=100&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720A1B2&_nc_sid=bbb222" },
+        { "type": 103, "width": 360, "height": 640, "url": "https://scontent-fra5-1.cdninstagram.com/v/t50.2886-16/9001_v360.mp4?_nc_cat=100&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720B5B5&_nc_sid=bbb222" }
+      ],
+      "user": {
+        "pk": 61000000001,
+        "username": "demo_creator",
+        "full_name": "Demo Creator",
+        "is_private": true
+      },
+      "caption": { "text": "A short demo clip with a made-up caption." }
+    }
+  ],
+  "num_results": 1,
+  "more_available": false,
+  "status": "ok"
+}

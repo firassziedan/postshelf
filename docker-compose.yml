@@ -1,0 +1,83 @@
+# PostShelf in Docker.
+#
+#   docker compose up -d --build                  the app on http://127.0.0.1:4317, your library in ./data and ./media
+#   docker compose --profile demo up -d demo      a made-up demo library on http://127.0.0.1:4320 (its own volumes)
+#   docker compose down                           stops it; the library stays where it is
+#
+# Settings, from the shell or a .env file next to this one (all optional):
+#   POSTSHELF_PORT=4317       the host port the app is opened on (http://127.0.0.1:<port>)
+#   POSTSHELF_DEMO_PORT=4320  the same for the demo
+#   PUID / PGID               the user the server runs as (never root). Unset: the owner of ./data, or 1000:1000 when
+#                             Docker created ./data itself. On Linux, run `PUID=$(id -u) PGID=$(id -g) docker compose
+#                             up -d` (or create ./data and ./media yourself first) so the files stay yours. Docker
+#                             Desktop and OrbStack on macOS map every file to you anyway.
+#   TZ=Europe/Berlin          the container's time zone, for the server's local times and logs (UTC when unset)
+#
+# The library is always /app/data and the downloads /app/media in the container: to keep them somewhere else, change
+# the left-hand side of the volumes below, not an environment variable. Phone access (IGD_LAN) is a feature of the
+# server running on the computer itself and stays off in the container.
+#
+# The command-line tools (npm run password:reset, say) want the app stopped, and must run as the server's user or they
+# leave root's files in your library: `docker compose stop postshelf`, then
+# `docker compose run --rm -u node postshelf npm run password:reset` (`-u "$PUID:$PGID"` when you set them).
+name: postshelf
+
+x-postshelf: &postshelf
+  build: .
+  image: postshelf
+  restart: unless-stopped
+  # Docker's stop signal reaches the server, which closes the database and releases the library's lock file; it
+  # normally takes a second or two.
+  stop_grace_period: 20s
+  # Root inside the container may only hand the library's folders to the server's user and switch to it.
+  cap_drop: [ALL]
+  cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  postshelf:
+    <<: *postshelf
+    # The library's lock file records the host name of the machine whose server holds it: a fixed one lets a new
+    # container recognise the lock an earlier one left behind, while one held by `npm start` on the computer itself
+    # stays held (see server/src/db/dataDirLock.ts). Stop one before starting the other: they share ./data.
+    hostname: postshelf-docker
+    # LOOPBACK ONLY, on purpose. The server treats a request from loopback as coming from its owner: that is who may
+    # set or remove the password and pair PostShelf Bridge. Through the relay in the container (docker/entrypoint.mjs)
+    # every request arrives from loopback, so whoever can reach this port counts as you. Published on 127.0.0.1, only
+    # this computer can. Publishing it on all interfaces ("4317:4318" or "0.0.0.0:…") would hand your library, and
+    # the right to lock you out of it, to everyone on your network. Do not put a reverse proxy in front either: the
+    # server would see the proxy as you. For a phone on your Wi-Fi, run natively with IGD_LAN=1 (see docs/security.md).
+    ports:
+      - "127.0.0.1:${POSTSHELF_PORT:-4317}:4318"
+    environment:
+      # The server accepts only the Host and Origin it is opened at, so it must know the host port.
+      IGD_PORT: ${POSTSHELF_PORT:-4317}
+      PUID: ${PUID:-}
+      PGID: ${PGID:-}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+
+  # A made-up library to look around in, with its own volumes: your ./data is never touched. Seeded on its first
+  # start (server/scripts/seed-demo.ts, no network needed). `docker compose --profile demo down -v` throws it away.
+  demo:
+    <<: *postshelf
+    profiles: [demo]
+    hostname: postshelf-demo-docker
+    # Loopback only, for the same reason as above.
+    ports:
+      - "127.0.0.1:${POSTSHELF_DEMO_PORT:-4320}:4318"
+    environment:
+      IGD_PORT: ${POSTSHELF_DEMO_PORT:-4320}
+      POSTSHELF_DEMO: "1"
+      PUID: ${PUID:-}
+      PGID: ${PGID:-}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - postshelf-demo-data:/app/data
+      - postshelf-demo-media:/app/media
+
+volumes:
+  postshelf-demo-data:
+  postshelf-demo-media:

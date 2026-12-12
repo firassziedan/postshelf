@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "media": {
+        "taken_at": 1761350400,
+        "pk": 3511111111111111111,
+        "id": "3511111111111111111_61000000001",
+        "code": "DC5-PPwtHHH",
+        "media_type": 2,
+        "product_type": "clips",
+        "original_width": 720,
+        "original_height": 1280,
+        "video_duration": 23.4,
+        "image_versions2": {
+          "candidates": [
+            { "width": 720, "height": 1280, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_720.jpg?stp=dst-jpg_e15&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720C3D4&_nc_sid=aaa111" },
+            { "width": 360, "height": 640, "url": "https://scontent-fra5-1.cdninstagram.com/v/t51.2885-15/9001_360.jpg?stp=dst-jpg_e15_p360x360&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720B1B2&_nc_sid=aaa111" }
+          ]
+        },
+        "video_versions": [
+          { "type": 101, "width": 720, "height": 1280, "url": "https://scontent-fra5-1.cdninstagram.com/v/t50.2886-16/9001_v720.mp4?_nc_cat=100&_nc_ht=scontent-fra5-1.cdninstagram.com&oe=6720A1B2&_nc_sid=bbb222" }
+        ],
+        "user": { "pk": 61000000001, "username": "demo_creator", "full_name": "Demo Creator", "is_private": true },
+        "caption": { "text": "A short demo clip with a made-up caption." }
+      }
+    },
+    {
+      "media": {
+        "taken_at": 1761177600,
+        "pk": 3533333333333333335,
+        "id": "3533333333333333335_61000000003",
+        "code": "DEI6_I-YVVX",
+        "media_type": 1,
+        "product_type": "feed",
+        "original_width": 1080,
+        "original_height": 1080,
+        "image_versions2": {
+          "candidates": [
+            { "width": 1080, "height": 1080, "url": "https://scontent-fra5-3.cdninstagram.com/v/t51.2885-15/7001_1080.jpg?stp=dst-jpg_e35&_nc_ht=scontent-fra5-3.cdninstagram.com&oe=6720E0E1&_nc_sid=eee555" },
+            { "width": 640, "height": 640, "url": "https://scontent-fra5-3.cdninstagram.com/v/t51.2885-15/7001_640.jpg?stp=dst-jpg_e35_s640x640&_nc_ht=scontent-fra5-3.cdninstagram.com&oe=6720E0E2&_nc_sid=eee555" }
+          ]
+        },
+        "user": { "pk": 61000000003, "username": "demo_photos", "full_name": "Demo Photos", "is_private": false },
+        "caption": null
+      }
+    },
+    {
+      "media": {
+        "taken_at": 1761091200,
+        "pk": 3499999999999999999,
+        "media_type": 2,
+        "product_type": "clips",
+        "user": { "pk": 61000000004, "username": "demo_broken", "full_name": "No Code Here", "is_private": false }
+      }
+    }
+  ],
+  "num_results": 3,
+  "more_available": true,
+  "next_max_id": "QVFDdW1teV9jdXJzb3JfcGFnZV8y",
+  "auto_load_more_enabled": true,
+  "status": "ok"
+}

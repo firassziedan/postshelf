@@ -1,0 +1,20 @@
+# Dependencies and builds
+node_modules/
+web/dist/
+
+# Your library: never commit these
+data/
+media/
+.demo/
+.dev-data*/
+.dev-media*/
+
+# Local tooling
+.env
+.env.*
+.claude/
+.claude-flow/
+.superpowers/
+.omc/
+.DS_Store
+*.log

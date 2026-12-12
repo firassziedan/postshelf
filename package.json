@@ -1,0 +1,64 @@
+{
+  "name": "postshelf",
+  "version": "0.1.0",
+  "description": "A private, local-first library for the posts you saved on Instagram: search, tag, sort, triage and keep them offline. Not affiliated with Instagram or Meta.",
+  "license": "MIT",
+  "author": "Firass Ziedan",
+  "keywords": [
+    "saved-posts",
+    "instagram-export",
+    "local-first",
+    "self-hosted",
+    "bookmarks",
+    "sqlite",
+    "react",
+    "fastify"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.12"
+  },
+  "scripts": {
+    "test": "node --test \"server/test/**/*.test.ts\" \"shared/**/*.test.ts\" \"web/src/**/*.test.ts\" \"extension/**/*.test.js\"",
+    "typecheck": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "check": "npm run typecheck && npm test && npm run build",
+    "dev": "concurrently -k \"node --watch server/src/main.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "npm run build && node server/src/main.ts",
+    "start:lan": "npm run build && IGD_LAN=1 node server/src/main.ts",
+    "import": "node server/src/cli/import.ts",
+    "backup": "node server/src/cli/backup.ts",
+    "password:reset": "node server/src/cli/resetPassword.ts",
+    "mock:instagram": "node server/scripts/mock-instagram.ts",
+    "demo:seed": "node server/scripts/seed-demo.ts",
+    "demo": "IGD_DATA_DIR=.demo/data IGD_MEDIA_DIR=.demo/media node server/scripts/seed-demo.ts && npm run build && IGD_DATA_DIR=.demo/data IGD_MEDIA_DIR=.demo/media IGD_PORT=${IGD_PORT:-4320} node server/src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/multipart": "10.1.6",
+    "@fastify/static": "10.1.7",
+    "@fastify/websocket": "11.3.4",
+    "@tanstack/react-query": "5.104.5",
+    "@tanstack/react-virtual": "3.14.22",
+    "@zip.js/zip.js": "2.24.0",
+    "fastify": "5.12.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.0",
+    "stream-chain": "4.2.6",
+    "stream-json": "3.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.1.2",
+    "concurrently": "10.0.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "ws": "8.22.0"
+  }
+}

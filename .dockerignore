@@ -1,0 +1,44 @@
+# Only what the image needs goes into the build: package*.json, server/, shared/, web/, docker/ and tsconfig.json.
+
+# Dependencies and builds (the image installs and builds its own)
+node_modules
+**/node_modules
+web/dist
+
+# Your library: never part of an image
+data
+media
+.demo
+.dev-data*
+.dev-media*
+backups
+*.db
+*.db-wal
+*.db-shm
+
+# Not needed to build or run the server and web app
+extension
+extension.bak-*
+docs
+server/test
+**/*.test.ts
+**/*.test.js
+*.md
+docker-compose*.yml
+Dockerfile
+.dockerignore
+
+# Version control, CI and local tooling
+.git
+.github
+.gitignore
+.env
+.env.*
+.vscode
+.idea
+.claude
+.claude-flow
+.omc
+.superpowers
+**/.DS_Store
+*.log
