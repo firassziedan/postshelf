@@ -18,8 +18,8 @@ FROM node:26-slim
 LABEL org.opencontainers.image.title="PostShelf" \
       org.opencontainers.image.description="A private, local-first library for the posts you saved on Instagram. Not affiliated with Instagram or Meta." \
       org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.source="https://github.com/OWNER/postshelf" \
-      org.opencontainers.image.url="https://github.com/OWNER/postshelf"
+      org.opencontainers.image.source="https://github.com/FirassZiedan/postshelf" \
+      org.opencontainers.image.url="https://github.com/FirassZiedan/postshelf"
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json package-lock.json ./

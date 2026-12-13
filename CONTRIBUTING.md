@@ -4,9 +4,6 @@ Thanks for wanting to help. PostShelf is a small project, and every bug report, 
 
 By taking part, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Links in this repository use `https://github.com/OWNER/postshelf`. Replace `OWNER` with the account that hosts your
-copy.
-
 ## Ground rules
 
 PostShelf has a few principles that shape what gets merged:
@@ -24,7 +21,7 @@ PostShelf has a few principles that shape what gets merged:
 
 ## Reporting bugs
 
-Search the [existing issues](https://github.com/OWNER/postshelf/issues) first. Then open a new one with the **Bug
+Search the [existing issues](https://github.com/FirassZiedan/postshelf/issues) first. Then open a new one with the **Bug
 report** template, and include:
 
 - what you did, what you expected, and what happened instead;

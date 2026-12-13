@@ -51,7 +51,7 @@ with search, notes, labels and a record of what you have already watched:
 ### With Docker
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 docker compose up -d
 ```
@@ -64,7 +64,7 @@ file ownership on Linux, updates and backups.
 You need **Node.js 26.12 or newer**.
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 npm install
 npm start

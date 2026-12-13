@@ -8,7 +8,7 @@ only. Your library lives in two folders next to `docker-compose.yml`: `./data` a
 ## Quick start
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 docker compose up -d
 ```

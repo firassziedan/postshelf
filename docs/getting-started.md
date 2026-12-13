@@ -17,7 +17,7 @@ Want to look around first? [Try the demo library](#try-the-demo-library). It nee
 You need Docker with Compose (Docker Desktop, OrbStack, or Docker Engine with the Compose plugin).
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 docker compose up -d
 ```
@@ -33,7 +33,7 @@ You need **Node.js 26.12 or newer**. PostShelf uses Node's built-in `node:sqlite
 so there is no server build step. Check your version with `node --version`.
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 npm install
 npm start

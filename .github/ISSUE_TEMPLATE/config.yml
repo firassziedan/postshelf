@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security vulnerability
-    url: https://github.com/OWNER/postshelf/security/advisories/new
+    url: https://github.com/FirassZiedan/postshelf/security/advisories/new
     about: Please report security issues privately, not in a public issue.
   - name: Documentation
-    url: https://github.com/OWNER/postshelf/tree/main/docs
+    url: https://github.com/FirassZiedan/postshelf/tree/main/docs
     about: Setup, Docker, importing, PostShelf Bridge, backups and troubleshooting.

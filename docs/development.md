@@ -10,7 +10,7 @@ library. For how the code fits together, read [Architecture](architecture.md).
 - Optional: Docker, to test the image; Chrome, to test PostShelf Bridge.
 
 ```bash
-git clone https://github.com/OWNER/postshelf.git
+git clone https://github.com/FirassZiedan/postshelf.git
 cd postshelf
 npm install
 ```
