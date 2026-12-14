@@ -19,9 +19,14 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       document.body.classList.toggle('menu-open', open);
+      // The rest of the page cannot be reached while the menu covers it.
+      for (const el of document.querySelectorAll('main, footer')) el.inert = open;
       if (open) {
         menu.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+        // Only if it is still open two frames later: a quick close must not leave it marked open.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (toggle.getAttribute('aria-expanded') === 'true') menu.classList.add('is-open');
+        }));
       } else {
         menu.classList.remove('is-open');
         closeTimer = setTimeout(() => { menu.hidden = true; }, 300);
@@ -75,12 +80,12 @@
     } else {
       let lit = 0;
       const wordIo = new IntersectionObserver((entries) => {
+        let n = 0; // words lit in this callback, stepped 60 ms apart so they still arrive one at a time
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const index = words.indexOf(entry.target);
-          // Light every word up to this one, so the order holds. Words on one line cross together, so they are
-          // stepped 60 ms apart to still arrive one at a time.
-          for (let n = 0; lit <= index; lit++, n++) {
+          // Light every word up to this one, so the order holds. Words on one line cross together.
+          for (; lit <= index; lit++, n++) {
             const w = words[lit];
             w.style.transitionDelay = `${n * 60}ms`;
             w.classList.add('is-lit');
@@ -111,18 +116,24 @@
   // Copy buttons on the code blocks.
   for (const button of document.querySelectorAll('[data-copy]')) {
     let resetTimer = 0;
-    const show = (label, state) => {
+    const status = document.getElementById(button.getAttribute('aria-describedby'));
+    const show = (label, message, state) => {
       clearTimeout(resetTimer);
       button.textContent = label;
       button.dataset.state = state;
-      resetTimer = setTimeout(() => { button.textContent = 'Copy'; delete button.dataset.state; }, 2000);
+      if (status) status.textContent = message;
+      resetTimer = setTimeout(() => {
+        button.textContent = 'Copy';
+        delete button.dataset.state;
+        if (status) status.textContent = '';
+      }, 2000);
     };
     button.addEventListener('click', async () => {
       const source = document.getElementById(button.dataset.copy);
       if (!source) return;
       try {
         await navigator.clipboard.writeText(source.textContent);
-        show('Copied', 'done');
+        show('Copied', 'Commands copied', 'done');
       } catch {
         // No clipboard access (an insecure context or a refused permission): select the text so it can be copied.
         const range = document.createRange();
@@ -130,7 +141,7 @@
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        show('Selected, press Ctrl+C', 'error');
+        show('Selected', 'Copying is not available here. The commands are selected, so copy them with your keyboard.', 'error');
       }
     });
   }

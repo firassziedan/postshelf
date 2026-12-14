@@ -35,7 +35,7 @@
   --accent: #a596ff;
   --on-accent: #120c2e;
   --accent-hover: #b8acff;
-  --nav-bg: rgba(24, 24, 24, 0.72);
+  --nav-bg: rgba(24, 24, 24, 0.9);
   --menu-bg: rgba(0, 0, 0, 0.92);
   --hero-from: #ffffff;
   --hero-to: #9b9b9b;
@@ -55,7 +55,7 @@
     --accent: #5b47f0;
     --on-accent: #ffffff;
     --accent-hover: #4a36e0;
-    --nav-bg: rgba(255, 255, 255, 0.72);
+    --nav-bg: rgba(255, 255, 255, 0.9);
     --menu-bg: rgba(255, 255, 255, 0.92);
     --hero-from: #000000;
     --hero-to: #666666;
@@ -80,6 +80,8 @@ body {
 }
 body.menu-open { overflow: hidden; }
 img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 h1, h2, h3, summary { text-wrap: balance; }

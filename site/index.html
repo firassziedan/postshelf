@@ -65,7 +65,7 @@
     </nav>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
     <ul role="list">
       <li><a class="heading-5" href="#features">Features</a></li>
       <li><a class="heading-5" href="#privacy">Privacy</a></li>
@@ -73,7 +73,7 @@
       <li><a class="heading-5" href="#faq">FAQ</a></li>
       <li><a class="button button-primary button-md" href="https://github.com/firassziedan/postshelf#quick-start">Get it on GitHub</a></li>
     </ul>
-  </div>
+  </nav>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -95,7 +95,7 @@
           <img src="img/library-grid.webp" width="1600" height="1000" fetchpriority="high"
                alt="The PostShelf library in a grid: saved posts from several accounts with their captions, a sidebar of views, folders and labels, and a bar showing 48 of 117 posts watched">
         </figure>
-        <p class="shot-note caption-5">Screenshots show a demo library with made up accounts.</p>
+        <p class="shot-note caption-5">Screenshots show a demo library with made up accounts. Thumbnails and downloads come with the optional PostShelf Bridge extension.</p>
       </div>
     </section>
 
@@ -140,7 +140,7 @@
           <div class="feature-copy">
             <h3 class="feature-title">Organize it your way</h3>
             <p class="body-3">Coloured labels, folders with emoji, and notes that save as you type. Sort by saved date or account, and group by day, month, year, account, type or status.</p>
-            <p class="body-3">Tick a few posts, or a whole view, then label, file, download or trash them in one go.</p>
+            <p class="body-3">Tick a few posts, or a whole view, then label, file, trash or (with Bridge) download them in one go.</p>
           </div>
           <figure class="frame">
             <img src="img/library-list.webp" width="1600" height="1000" loading="lazy" decoding="async"
@@ -170,11 +170,11 @@
           <ul class="checks" role="list">
             <li class="body-3"><strong class="body-1">No account, no cloud.</strong> No analytics and no telemetry either.</li>
             <li class="body-3"><strong class="body-1">No Instagram password.</strong> PostShelf works from the export Instagram already gives you.</li>
-            <li class="body-3"><strong class="body-1">Only your computer can open it.</strong> The server listens on <code>127.0.0.1</code> and refuses requests from other websites.</li>
+            <li class="body-3"><strong class="body-1">Only your computer can open it.</strong> The server listens on <code>127.0.0.1</code> and refuses requests from other websites, unless you turn on phone access.</li>
             <li class="body-3"><strong class="body-1">A lock if you want one.</strong> Set a password, and unlock with Touch ID on macOS.</li>
-            <li class="body-3"><strong class="body-1">Your phone, when you choose.</strong> Open it on your phone over your home network. It is off until you turn it on, and works on macOS while the lock is off.</li>
+            <li class="body-3"><strong class="body-1">Your phone, when you choose.</strong> Open it on your phone over your home network, on macOS. It is off until you turn it on, and works only while the lock is off, so anyone on that network can then open your library. Use it only on a network you trust.</li>
           </ul>
-          <p class="fine body-6">To be precise about what goes out: the server fetches thumbnails, photos and videos from Instagram's media servers without cookies, and never contacts instagram.com itself. The optional PostShelf Bridge extension reads Instagram from your own Chrome. <a href="https://github.com/firassziedan/postshelf/blob/main/docs/security.md#what-leaves-your-computer">What leaves your computer</a></p>
+          <p class="fine body-6">To be precise about what goes out: the server fetches thumbnails, photos and videos from Instagram's media servers without cookies, and never contacts instagram.com itself. When PostShelf cannot play a post itself, your browser loads Instagram's embedded player from instagram.com. The optional PostShelf Bridge extension reads Instagram from your own Chrome. <a href="https://github.com/firassziedan/postshelf/blob/main/docs/security.md#what-leaves-your-computer">What leaves your computer</a></p>
         </div>
         <figure class="phone reveal">
           <img src="img/mobile.webp" width="600" height="1300" loading="lazy" decoding="async"
@@ -203,7 +203,8 @@
               <pre><code id="cmd-docker">git clone https://github.com/firassziedan/postshelf.git
 cd postshelf
 docker compose up -d</code></pre>
-              <button class="copy button-xsm" type="button" data-copy="cmd-docker">Copy</button>
+              <button class="copy button-xsm" type="button" data-copy="cmd-docker" aria-describedby="cmd-docker-status">Copy</button>
+              <span class="visually-hidden" id="cmd-docker-status" role="status" aria-live="polite"></span>
             </div>
             <p class="body-6">Or use Node 26.12 or newer: <code>npm install</code>, then <code>npm start</code>. Open <code>http://127.0.0.1:4317</code>.</p>
           </li>
@@ -246,7 +247,7 @@ docker compose up -d</code></pre>
           </details>
           <details>
             <summary class="title-2">Can I use it on my phone?</summary>
-            <p class="body-3">Yes, on macOS. Start PostShelf with <code>npm run start:lan</code> and open the address it prints on a phone on the same home network. It is off by default, works while the password lock is off, and is not available in Docker.</p>
+            <p class="body-3">Yes, on macOS. Start PostShelf with <code>npm run start:lan</code> and open the address it prints on a phone on the same home network. It is off by default and is not available in Docker. It works only while the password lock is off, and then anyone on that network can open and change your library, so use it only on a network you trust. <a href="https://github.com/firassziedan/postshelf/blob/main/docs/security.md#phone-access-over-your-network">Read about phone access</a> first.</p>
           </details>
           <details>
             <summary class="title-2">What happens when I import a newer export?</summary>
@@ -258,7 +259,7 @@ docker compose up -d</code></pre>
           </details>
           <details>
             <summary class="title-2">How do I back it up?</summary>
-            <p class="body-3">Run <code>npm run backup</code> for a full copy. PostShelf also copies your database before every import that changes something and before every upgrade. Docker has its own steps in the documentation.</p>
+            <p class="body-3">Run <code>npm run backup</code> for a full copy. PostShelf also copies your database before every import that changes something and before every database upgrade. Docker has its own steps in the documentation.</p>
           </details>
         </div>
       </div>
