@@ -43,7 +43,7 @@ body:
     id: version
     attributes:
       label: PostShelf version or commit
-      placeholder: 0.1.0, or the output of `git rev-parse --short HEAD`
+      placeholder: 0.1.1, or the output of `git rev-parse --short HEAD`
   - type: input
     id: os
     attributes:
