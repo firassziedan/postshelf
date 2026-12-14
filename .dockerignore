@@ -42,3 +42,6 @@ Dockerfile
 .superpowers
 **/.DS_Store
 *.log
+
+# The landing page, published to GitHub Pages
+site

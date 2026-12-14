@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>PostShelf: a private library for your saved Instagram posts</title>
+  <meta name="description" content="PostShelf turns the data export Instagram gives you into a fast, searchable library on your own computer. Free and open source. No account, no cloud, no Instagram password.">
+  <link rel="canonical" href="https://firassziedan.github.io/postshelf/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PostShelf">
+  <meta property="og:title" content="PostShelf: a private library for your saved Instagram posts">
+  <meta property="og:description" content="Search, label and work through your saved Instagram posts on your own computer. Free and open source.">
+  <meta property="og:url" content="https://firassziedan.github.io/postshelf/">
+  <meta property="og:image" content="https://firassziedan.github.io/postshelf/img/og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="PostShelf: your saved Instagram posts in a private library on your own computer">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PostShelf",
+    "description": "A private, local library for the posts you saved on Instagram. Import your data export, then search, label, sort and work through your saved posts on your own computer.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS, Linux, Windows",
+    "url": "https://firassziedan.github.io/postshelf/",
+    "downloadUrl": "https://github.com/firassziedan/postshelf",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main">Skip to content</a>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="PostShelf, back to top">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span class="title-3">PostShelf</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a class="title-4" href="#features">Features</a></li>
+        <li><a class="title-4" href="#privacy">Privacy</a></li>
+        <li><a class="title-4" href="#how">How it works</a></li>
+        <li><a class="title-4" href="#faq">FAQ</a></li>
+      </ul>
+      <a class="button button-primary button-sm nav-cta" href="https://github.com/firassziedan/postshelf#quick-start">Get it on GitHub</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul role="list">
+      <li><a class="heading-5" href="#features">Features</a></li>
+      <li><a class="heading-5" href="#privacy">Privacy</a></li>
+      <li><a class="heading-5" href="#how">How it works</a></li>
+      <li><a class="heading-5" href="#faq">FAQ</a></li>
+      <li><a class="button button-primary button-md" href="https://github.com/firassziedan/postshelf#quick-start">Get it on GitHub</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <p class="eyebrow caption-4">Free and open source, MIT licence</p>
+        <h1 class="hero-title" id="hero-title">Your Instagram saves,<br> in a library you own</h1>
+        <p class="hero-sub body-3">PostShelf turns the data export Instagram already gives you into a fast, searchable library on your own computer. No account, no cloud, and it never asks for your Instagram password.</p>
+        <div class="hero-actions">
+          <a class="button button-primary button-md" href="https://github.com/firassziedan/postshelf#quick-start">Get PostShelf on GitHub</a>
+        </div>
+        <ul class="proof caption-2" role="list">
+          <li>Runs with Docker or Node</li>
+          <li>Fast with tens of thousands of posts</li>
+          <li>Over 1,300 automated tests on every change</li>
+        </ul>
+      </div>
+      <div class="container">
+        <figure class="frame hero-shot">
+          <img src="img/library-grid.webp" width="1600" height="1000" fetchpriority="high"
+               alt="The PostShelf library in a grid: saved posts from several accounts with their captions, a sidebar of views, folders and labels, and a bar showing 48 of 117 posts watched">
+        </figure>
+        <p class="shot-note caption-5">Screenshots show a demo library with made up accounts.</p>
+      </div>
+    </section>
+
+    <section class="tagline" aria-label="Why PostShelf">
+      <div class="container">
+        <p class="tagline-text" data-words>Saving a post takes one tap.<br> Finding it again months later should be just as quick.</p>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow caption-4">Features</p>
+          <h2 class="section-title" id="features-title">Everything you saved,<br> finally in reach</h2>
+        </header>
+
+        <article class="feature reveal">
+          <div class="feature-copy">
+            <h3 class="feature-title">Find any post in seconds</h3>
+            <p class="body-3">Search captions, accounts, hashtags and your own notes at once, and narrow it down with <code>@account</code> and <code>#hashtag</code>.</p>
+            <p class="body-3">Arabic works properly: diacritics, tatweel and letter variants are folded, and right to left text displays the right way everywhere.</p>
+          </div>
+          <figure class="frame">
+            <img src="img/search-arabic.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="A search for an Arabic word, with 12 matching recipe posts from one account">
+          </figure>
+        </article>
+
+        <article class="feature feature-flip reveal">
+          <div class="feature-copy">
+            <h3 class="feature-title">Get through what you saved</h3>
+            <p class="body-3">Mark posts watched and always know what is left. Triage mode shows one post at a time, so you can watch it, label it, add a note and move on, all from the keyboard.</p>
+            <p class="body-3">Stop whenever you like. It picks up where you left off.</p>
+          </div>
+          <figure class="frame">
+            <img src="img/triage.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Triage mode: one post large on the left, its caption, labels, folders and note on the right, and the next posts in a strip below">
+          </figure>
+        </article>
+
+        <article class="feature reveal">
+          <div class="feature-copy">
+            <h3 class="feature-title">Organize it your way</h3>
+            <p class="body-3">Coloured labels, folders with emoji, and notes that save as you type. Sort by saved date or account, and group by day, month, year, account, type or status.</p>
+            <p class="body-3">Tick a few posts, or a whole view, then label, file, download or trash them in one go.</p>
+          </div>
+          <figure class="frame">
+            <img src="img/library-list.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="The library as a list in the light theme, with account, caption, labels and saved date for each post">
+          </figure>
+        </article>
+
+        <article class="feature feature-flip reveal">
+          <div class="feature-copy">
+            <h3 class="feature-title">Bring in newer exports safely</h3>
+            <p class="body-3">Import a newer export any time and PostShelf merges it. You see a preview first, nothing you added is ever changed, and posts Instagram removed are flagged instead of deleted.</p>
+            <p class="body-3">Your library is copied before every import that changes something, and backing up is one command.</p>
+          </div>
+          <figure class="frame">
+            <img src="img/import.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="The Import page with a drop zone for the export ZIP and the history of earlier imports">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="privacy" aria-labelledby="privacy-title">
+      <div class="container privacy">
+        <div class="privacy-copy reveal">
+          <p class="eyebrow caption-4">Privacy</p>
+          <h2 class="section-title" id="privacy-title">Your library stays<br> on your computer</h2>
+          <ul class="checks" role="list">
+            <li class="body-3"><strong class="body-1">No account, no cloud.</strong> No analytics and no telemetry either.</li>
+            <li class="body-3"><strong class="body-1">No Instagram password.</strong> PostShelf works from the export Instagram already gives you.</li>
+            <li class="body-3"><strong class="body-1">Only your computer can open it.</strong> The server listens on <code>127.0.0.1</code> and refuses requests from other websites.</li>
+            <li class="body-3"><strong class="body-1">A lock if you want one.</strong> Set a password, and unlock with Touch ID on macOS.</li>
+            <li class="body-3"><strong class="body-1">Your phone, when you choose.</strong> Open it on your phone over your home network. It is off until you turn it on, and works on macOS while the lock is off.</li>
+          </ul>
+          <p class="fine body-6">To be precise about what goes out: the server fetches thumbnails, photos and videos from Instagram's media servers without cookies, and never contacts instagram.com itself. The optional PostShelf Bridge extension reads Instagram from your own Chrome. <a href="https://github.com/firassziedan/postshelf/blob/main/docs/security.md#what-leaves-your-computer">What leaves your computer</a></p>
+        </div>
+        <figure class="phone reveal">
+          <img src="img/mobile.webp" width="600" height="1300" loading="lazy" decoding="async"
+               alt="PostShelf on a phone: a two column grid of saved posts with a search bar on top">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow caption-4">How it works</p>
+          <h2 class="section-title" id="how-title">From export to library<br> in three steps</h2>
+        </header>
+        <ol class="steps" role="list">
+          <li class="step reveal">
+            <span class="step-num caption-3" aria-hidden="true">1</span>
+            <h3 class="title-1">Request your export</h3>
+            <p class="body-6">In Instagram, open Accounts Center, then Your information and permissions, then Download your information. Choose JSON as the format. Instagram emails you when the ZIP is ready.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num caption-3" aria-hidden="true">2</span>
+            <h3 class="title-1">Start PostShelf</h3>
+            <p class="body-6">With Docker installed, run:</p>
+            <div class="code">
+              <pre><code id="cmd-docker">git clone https://github.com/firassziedan/postshelf.git
+cd postshelf
+docker compose up -d</code></pre>
+              <button class="copy button-xsm" type="button" data-copy="cmd-docker">Copy</button>
+            </div>
+            <p class="body-6">Or use Node 26.12 or newer: <code>npm install</code>, then <code>npm start</code>. Open <code>http://127.0.0.1:4317</code>.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num caption-3" aria-hidden="true">3</span>
+            <h3 class="title-1">Drop the ZIP on Import</h3>
+            <p class="body-6">Your browser opens the ZIP and uploads only the saved posts files. Check the preview, then press Import. That is your library.</p>
+          </li>
+        </ol>
+        <p class="demo-note body-6 reveal">Not ready to request your export? Try the demo, a made up library with fake accounts: <code>docker compose --profile demo up -d demo</code>, then open <code>http://127.0.0.1:4320</code>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow caption-4">FAQ</p>
+          <h2 class="section-title" id="faq-title">Questions,<br> answered</h2>
+        </header>
+        <div class="faq reveal">
+          <details>
+            <summary class="title-2">Is PostShelf made by Instagram or Meta?</summary>
+            <p class="body-3">No. PostShelf is an independent open source project. It is not affiliated with, endorsed by, or connected to Instagram or Meta.</p>
+          </details>
+          <details>
+            <summary class="title-2">Does it need my Instagram password?</summary>
+            <p class="body-3">No. It works from the data export you download from Instagram yourself, so it never sees your password and never logs in.</p>
+          </details>
+          <details>
+            <summary class="title-2">Is it free?</summary>
+            <p class="body-3">Yes. PostShelf is free and open source under the MIT licence. There is no account and no paid plan.</p>
+          </details>
+          <details>
+            <summary class="title-2">What do I need to run it?</summary>
+            <p class="body-3">Docker, or Node.js 26.12 or newer. PostShelf was developed on macOS and is used there every day. Linux and Windows should work with Node but are less tested, and Docker works anywhere.</p>
+          </details>
+          <details>
+            <summary class="title-2">Why do my posts show as coloured tiles?</summary>
+            <p class="body-3">The export lists your saved posts but does not include their pictures. Without the optional PostShelf Bridge Chrome extension, each post shows as a coloured tile with its caption. With Bridge paired, PostShelf can show thumbnails, play posts in its own player, sync new saves and download posts. Bridge reads Instagram through your own account, which may break Instagram's Terms of Use, so <a href="https://github.com/firassziedan/postshelf/blob/main/docs/bridge-extension.md#read-this-first-the-risk">read its risk note</a> before you install it.</p>
+          </details>
+          <details>
+            <summary class="title-2">Can I use it on my phone?</summary>
+            <p class="body-3">Yes, on macOS. Start PostShelf with <code>npm run start:lan</code> and open the address it prints on a phone on the same home network. It is off by default, works while the password lock is off, and is not available in Docker.</p>
+          </details>
+          <details>
+            <summary class="title-2">What happens when I import a newer export?</summary>
+            <p class="body-3">PostShelf merges it. You see a preview first, your labels, notes and folders are never changed, and posts that are gone from Instagram are flagged rather than deleted.</p>
+          </details>
+          <details>
+            <summary class="title-2">Does it work with Arabic and other right to left languages?</summary>
+            <p class="body-3">Yes. Right to left text displays correctly everywhere, and search folds Arabic diacritics, tatweel and letter variants so you find posts however they were typed.</p>
+          </details>
+          <details>
+            <summary class="title-2">How do I back it up?</summary>
+            <p class="body-3">Run <code>npm run backup</code> for a full copy. PostShelf also copies your database before every import that changes something and before every upgrade. Docker has its own steps in the documentation.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="container final-inner reveal">
+        <h2 class="section-title" id="final-title">Give your saved posts<br> a home you own</h2>
+        <p class="body-3">Free, open source, and running on your computer in a few minutes.</p>
+        <a class="button button-primary button-md" href="https://github.com/firassziedan/postshelf#quick-start">Get PostShelf on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="PostShelf, back to top">
+          <img src="favicon.svg" alt="" width="24" height="24">
+          <span class="title-3">PostShelf</span>
+        </a>
+        <p class="caption-5">PostShelf is an independent open source project. It is not affiliated with, endorsed by, or connected to Instagram or Meta. Instagram is a trademark of its owner and is used here only to say what data the app works with.</p>
+        <p class="caption-5">This page sets no cookies and loads nothing from other sites.</p>
+      </div>
+      <ul class="footer-links" role="list">
+        <li><a class="caption-1" href="https://github.com/firassziedan/postshelf">Source code</a></li>
+        <li><a class="caption-1" href="https://github.com/firassziedan/postshelf/tree/main/docs">Documentation</a></li>
+        <li><a class="caption-1" href="https://github.com/firassziedan/postshelf/blob/main/docs/security.md">Security and privacy</a></li>
+        <li><a class="caption-1" href="https://github.com/firassziedan/postshelf/releases/latest">Latest release</a></li>
+        <li><a class="caption-1" href="https://github.com/firassziedan/postshelf/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
