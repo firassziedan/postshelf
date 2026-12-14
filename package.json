@@ -1,6 +1,6 @@
 {
   "name": "postshelf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A private, local-first library for the posts you saved on Instagram: search, tag, sort, triage and keep them offline. Not affiliated with Instagram or Meta.",
   "license": "MIT",
   "author": "Firass Ziedan",

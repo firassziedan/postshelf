@@ -6,12 +6,18 @@ All notable changes to PostShelf are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+A security fix in how PostShelf answers WebSocket requests, which matters most with phone access on. Nothing changes
+in your library, your settings or the database.
+
 ### Security
 
 - The PostShelf Bridge socket at `/api/bridge` is now the only address that accepts a WebSocket. A WebSocket request to
-  any other address is refused with a 403 before it is opened. Before, it was opened and then closed straight away;
-  with phone access on, that could be done from the network.
-- A WebSocket request that PostShelf cannot answer no longer leaves its connection open until the server stops. This
+  any other address is refused before it is opened: with a 403, or a 400 for an address PostShelf cannot read. Before,
+  it was opened and then closed straight away; any web page open in your browser could do that, and with phone access
+  on, so could any device on your network.
+- A WebSocket request that PostShelf refuses no longer leaves its connection open until the server stops. This
   covers a request to an address with a bad escape (`/%ZZ`), and one sent on a connection that is still receiving an
   earlier answer. Such leftover connections could also keep the server from shutting down.
 - Updated `@fastify/websocket` to 11.3.8.
