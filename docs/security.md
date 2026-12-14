@@ -127,7 +127,9 @@ It prints the addresses to open on the phone, such as `http://Your-Computer.loca
   shut every other device out.
 - **Only your computer's own Wi-Fi or Ethernet network gets an answer.** Anything that reaches it another way (the
   internet, a VPN, a virtual machine) is refused before it is read.
-- **PostShelf Bridge and its pairing code stay on this computer.**
+- **PostShelf Bridge and its pairing code stay on this computer.** Its socket at `/api/bridge` is the only
+  WebSocket PostShelf accepts, and only from this computer; a WebSocket request to any other address is refused
+  before it is opened.
 - **The phone's browser keeps nothing**, so thumbnails load anew each time.
 - While the lock is off, Settings says that phone access is on.
 

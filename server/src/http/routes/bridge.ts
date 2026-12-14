@@ -4,7 +4,7 @@ import type { Database } from 'node:sqlite';
 import type { BridgeHub } from '../../bridge/hub.ts';
 import { checkPairing, isPairingCode } from '../../bridge/pairing.ts';
 import { BRIDGE_PROTOCOL } from '../../bridge/protocol.ts';
-import { fromThisMac } from '../security.ts';
+import { BRIDGE_SOCKET_PATH, fromThisMac } from '../security.ts';
 
 /** The largest message the extension may send: a result holds a whole Instagram answer (cut at 12 MiB there). */
 const MAX_PAYLOAD = 16 * 1024 * 1024;
@@ -61,8 +61,8 @@ export function bridgeGuard(db: Database): (req: FastifyRequest) => boolean {
 /** The extension's two routes: the pairing check its popup calls, and the socket it keeps open. */
 export function bridgeRoutes(app: FastifyInstance, hub: BridgeHub): void {
   app.get('/api/bridge/check', async () => ({ ok: true, app: 'postshelf' }));
-  // No HEAD twin: the plugin leaves HEAD routes alone, so one would hand the hub a request instead of a socket.
-  app.get('/api/bridge', { websocket: true, exposeHeadRoute: false }, (socket, req) =>
+  // No HEAD twin: a HEAD request cannot be upgraded, so the route would only ever answer it with a 404.
+  app.get(BRIDGE_SOCKET_PATH, { websocket: true, exposeHeadRoute: false }, (socket, req) =>
     hub.attach(socket, headerText(req.headers.origin)),
   );
 }
