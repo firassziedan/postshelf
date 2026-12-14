@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
 import type { IncomingHttpHeaders } from 'node:http';
 import { connect as connectTcp } from 'node:net';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import WebSocket from 'ws';
 import { bindAccount, checkPairing, getBoundAccount, getPairedOrigin, getPairingCode, regeneratePairingCode } from '../src/bridge/pairing.ts';
 import { BRIDGE_PROTOCOL, CLOSE_UNPAIRED } from '../src/bridge/protocol.ts';
 import { isBridgePath } from '../src/http/security.ts';
-import { buildTestApp, createTestDb, seedLibrary, serveTestApp } from './helpers.ts';
+import { buildTestApp, createTestDb, lockLibrary, seedLibrary, serveTestApp, tempDir } from './helpers.ts';
 import { connectFakeExtension, FAKE_EXTENSION_ORIGIN } from './support/fakeExtension.ts';
 import type { RefusedError } from './support/fakeExtension.ts';
 
@@ -21,12 +23,12 @@ type Upgrade = { status: number; body: string; headers: IncomingHttpHeaders; pro
 /** Tries the WebSocket handshake and reports how the server answered, without ever saying hello. */
 function tryUpgrade(
   port: number,
-  opts: { path?: string; protocols?: string[]; origin?: string; host?: string },
+  opts: { path?: string; protocols?: string[]; origin?: string; host?: string; headers?: Record<string, string> },
 ): Promise<Upgrade> {
   return new Promise((resolve) => {
     const socket = new WebSocket(`ws://127.0.0.1:${port}${opts.path ?? '/api/bridge'}`, opts.protocols ?? [], {
       origin: opts.origin,
-      headers: opts.host === undefined ? {} : { host: opts.host },
+      headers: { ...opts.headers, ...(opts.host === undefined ? {} : { host: opts.host }) },
     });
     socket.on('error', () => {}); // the refusal itself; the answer is reported below
     socket.on('unexpected-response', (req, res) => {
@@ -296,6 +298,143 @@ test('a refused upgrade gets its 403 and then the server closes the socket', REA
   assert.equal(outcome, 'closed', 'the server keeps a refused socket open');
   assert.match(answer, /^HTTP\/1\.1 403 /);
   assert.ok(!answer.includes('101 Switching Protocols'));
+});
+
+const STRAY_UPGRADE = { error: 'WebSocket not served here', code: 'FORBIDDEN' };
+
+/** A temp folder holding a built web app, so that the static files and the app shell are served too. */
+function webBuild(): string {
+  const webDistDir = tempDir();
+  writeFileSync(join(webDistDir, 'index.html'), '<!doctype html><div id="root"></div>');
+  writeFileSync(join(webDistDir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  return webDistDir;
+}
+
+for (const locked of [false, true])
+  test(`a WebSocket handshake on any path but the bridge socket is refused before the upgrade (lock ${locked ? 'on' : 'off'})`, REAL_IO, async (t) => {
+    const ctx = await serveTestApp(t, { config: { webDistDir: webBuild() } });
+    if (locked) await lockLibrary(ctx.db);
+    const code = getPairingCode(ctx.db);
+    let upgraded = 0;
+    ctx.app.websocketServer.on('connection', () => upgraded++);
+    // Every kind of path: the app shell, a static file, a client-side route, API routes with and without the lock's
+    // guard, a missing one, an encoded one, the bridge's own check (with the right code, which passes its guard), and
+    // the bridge socket's path in other spellings the router does not send to it.
+    const attempts: { path: string; headers?: Record<string, string> }[] = [
+      { path: '/' },
+      { path: '/index.html' },
+      { path: '/favicon.svg' },
+      { path: '/folders/3' },
+      { path: '/assets/missing.js' },
+      { path: '/api/health' },
+      { path: '/api/auth/status' },
+      { path: '/api/posts' },
+      { path: '/api/nothing-here' },
+      { path: '/%61pi/health' },
+      { path: '/api/bridge/check', headers: { 'x-bridge-token': code } },
+      { path: '/api/bridge/check?x=1', headers: { 'x-bridge-token': code } },
+      { path: '/api/bridge/' },
+      { path: '/api/bridge/x' },
+      { path: '/api/bridges' },
+    ];
+    for (const { path, headers } of attempts) {
+      const res = await tryUpgrade(ctx.port, { path, protocols: [BRIDGE_PROTOCOL, code], origin: EXT, headers });
+      assert.equal(res.status, 403, path);
+      assert.equal(res.socket, undefined, path);
+      assert.deepEqual(JSON.parse(res.body), STRAY_UPGRADE, path);
+    }
+    // A web page's own handshake (its origin, no protocols) gets the same answer, on a path that exists or not.
+    for (const path of ['/', '/api/posts', '/nope'])
+      assert.deepEqual(JSON.parse((await tryUpgrade(ctx.port, { path, origin: `http://127.0.0.1:${ctx.port}` })).body), STRAY_UPGRADE, path);
+    // The Host check still comes first.
+    const badHost = await tryUpgrade(ctx.port, { path: '/', host: `evil.com:${ctx.port}` });
+    assert.deepEqual(JSON.parse(badHost.body), { error: 'Unexpected Host header', code: 'FORBIDDEN' });
+    assert.equal(upgraded, 0, 'no socket was upgraded');
+
+    // The bridge socket itself still upgrades with the right code, lock or no lock.
+    const ok = await tryUpgrade(ctx.port, { protocols: [BRIDGE_PROTOCOL, code], origin: EXT });
+    assert.equal(ok.status, 101);
+    ok.socket?.terminate();
+    assert.equal(upgraded, 1);
+  });
+
+test('a refused stray handshake gets its answer and then the server closes the socket', REAL_IO, async (t) => {
+  const ctx = await serveTestApp(t, { config: { webDistDir: webBuild() } });
+  let upgraded = 0;
+  ctx.app.websocketServer.on('connection', () => upgraded++);
+  // A path the router cannot decode is answered before every hook, by Fastify's own 400 (`answerUnroutable`), and
+  // that socket must be closed too: before, it stayed open until the server stopped, and kept close() waiting.
+  const answers: [string, number][] = [['/', 403], ['/api/health', 403], ['/%ZZ', 400], ['/api/%E0', 400], ['/api/posts/%E0', 400]];
+  for (const [path, status] of answers) {
+    const socket = connectTcp(ctx.port, '127.0.0.1');
+    let answer = '';
+    socket.setEncoding('utf8');
+    socket.on('data', (chunk: string) => (answer += chunk));
+    const closed = new Promise<void>((resolve) => socket.once('close', () => resolve()));
+    socket.write(
+      [
+        `GET ${path} HTTP/1.1`,
+        `Host: 127.0.0.1:${ctx.port}`,
+        'Connection: Upgrade',
+        'Upgrade: websocket',
+        'Sec-WebSocket-Version: 13',
+        'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==',
+        '',
+        '',
+      ].join('\r\n'),
+    );
+    const giveUp = new Promise<string>((resolve) => setTimeout(resolve, 2000, 'still open').unref());
+    const outcome = await Promise.race([closed.then(() => 'closed'), giveUp]);
+    socket.destroy();
+    assert.equal(outcome, 'closed', `${path}: the server keeps a refused socket open`);
+    assert.match(answer, new RegExp(`^HTTP/1\\.1 ${status} `), path);
+    assert.ok(!answer.includes('101 Switching Protocols'), path);
+  }
+  assert.equal(upgraded, 0);
+});
+
+test('a handshake pipelined behind an answer still on its way is dropped, and the server closes the socket', REAL_IO, async (t) => {
+  const ctx = await serveTestApp(t, { config: { webDistDir: webBuild() } });
+  let upgraded = 0;
+  ctx.app.websocketServer.on('connection', () => upgraded++);
+  const host = `Host: 127.0.0.1:${ctx.port}`;
+  const handshake = (path: string) =>
+    [`GET ${path} HTTP/1.1`, host, 'Connection: Upgrade', 'Upgrade: websocket', 'Sec-WebSocket-Version: 13', 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==', '', ''].join('\r\n');
+  // Each path in turn, in one write behind a plain request: the plugin cannot take the socket while that answer is
+  // still being written, and before, it left the socket open until the server stopped.
+  for (const path of ['/', '/%ZZ', '/api/bridge']) {
+    const socket = connectTcp(ctx.port, '127.0.0.1');
+    socket.on('error', () => {});
+    let answer = '';
+    socket.setEncoding('utf8');
+    socket.on('data', (chunk: string) => (answer += chunk));
+    const closed = new Promise<void>((resolve) => socket.once('close', () => resolve()));
+    socket.write(['GET /api/health HTTP/1.1', host, '', ''].join('\r\n') + handshake(path));
+    const giveUp = new Promise<string>((resolve) => setTimeout(resolve, 2000, 'still open').unref());
+    const outcome = await Promise.race([closed.then(() => 'closed'), giveUp]);
+    socket.destroy();
+    assert.equal(outcome, 'closed', `${path}: the server keeps the socket open`);
+    assert.ok(!answer.includes('101 Switching Protocols'), path);
+  }
+  assert.equal(upgraded, 0);
+});
+
+test('a plain request to a path the router cannot decode keeps the default 400 of Fastify, the same for every path', async (t) => {
+  const { app, db } = await buildTestApp({ config: { webDistDir: webBuild() } });
+  t.after(() => app.close());
+  for (const locked of [false, true]) {
+    if (locked) await lockLibrary(db);
+    for (const url of ['/%ZZ', '/api/%E0', '/api/posts/%E0']) {
+      const res = await app.inject({ url, headers: { host: '127.0.0.1:4317' } });
+      assert.equal(res.statusCode, 400, url);
+      assert.deepEqual(res.json(), {
+        error: 'Bad Request',
+        code: 'FST_ERR_BAD_URL',
+        message: `'${url}' is not a valid url component`,
+        statusCode: 400,
+      }, url);
+    }
+  }
 });
 
 test('a new pairing code closes the open socket and the old code is refused', REAL_IO, async (t) => {
