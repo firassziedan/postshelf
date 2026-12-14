@@ -72,3 +72,7 @@ The first open-source release of PostShelf, a private, local-first library for t
 - `npm run backup` for full backups; automatic database copies before every import that changes something and every
   upgrade.
 - `npm run password:reset` for a forgotten password.
+
+[Unreleased]: https://github.com/firassziedan/postshelf/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/firassziedan/postshelf/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/firassziedan/postshelf/releases/tag/v0.1.0
