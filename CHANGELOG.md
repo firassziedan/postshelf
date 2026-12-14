@@ -6,6 +6,16 @@ All notable changes to PostShelf are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- The PostShelf Bridge socket at `/api/bridge` is now the only address that accepts a WebSocket. A WebSocket request to
+  any other address is refused with a 403 before it is opened. Before, it was opened and then closed straight away;
+  with phone access on, that could be done from the network.
+- A WebSocket request that PostShelf cannot answer no longer leaves its connection open until the server stops. This
+  covers a request to an address with a bad escape (`/%ZZ`), and one sent on a connection that is still receiving an
+  earlier answer. Such leftover connections could also keep the server from shutting down.
+- Updated `@fastify/websocket` to 11.3.8.
+
 ## [0.1.0] - Initial public release
 
 The first open-source release of PostShelf, a private, local-first library for the posts you saved on Instagram.

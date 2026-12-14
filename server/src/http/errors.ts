@@ -1,4 +1,5 @@
-import type { FastifyError, FastifyInstance } from 'fastify';
+import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { STATUS_CODES } from 'node:http';
 import { ExportFormatError } from '../import/parseExport.ts';
 import { ConflictError, NotFoundError, ValidationError } from '../library/errors.ts';
 
@@ -46,4 +47,23 @@ export function registerErrorHandling(app: FastifyInstance): void {
     if (status === 500) req.log.error({ err }, 'unhandled error');
     return reply.code(status).send(body);
   });
+}
+
+/**
+ * Fastify's `frameworkErrors`: its answer to a request it cannot route, such as a path with a bad escape (`/%ZZ`). It
+ * comes before every hook, and its body is the one Fastify sends by default for a bad path or a parameter too long, the
+ * same for every path (A11); the router has no length limit and no route an async constraint, so only the first happens. A WebSocket
+ * handshake is also closed once the answer is written: no hook ran for it, so neither the security guard's refusal nor
+ * the WebSocket plugin's clean-up saw it, and its socket, which no parser reads any more, would stay open until the
+ * server stops (and keep `close()` waiting for it).
+ */
+export function answerUnroutable(err: FastifyError, req: FastifyRequest, reply: FastifyReply): void {
+  const status = err.statusCode ?? 500;
+  const error = status < 500 ? 'Bad Request' : STATUS_CODES[status]; // Fastify says Bad Request for its 414 too
+  const body = JSON.stringify({ error, code: err.code, message: err.message, statusCode: status });
+  reply.hijack();
+  // Node sets `upgrade` on a request that came as one (its 'upgrade' event); its types leave the flag out.
+  if ((req.raw as { upgrade?: boolean }).upgrade === true) reply.raw.once('finish', () => req.raw.socket.destroy());
+  reply.raw.writeHead(status, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) });
+  reply.raw.end(body);
 }

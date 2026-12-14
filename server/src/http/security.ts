@@ -20,10 +20,14 @@ export const RESPONSE_HEADERS = {
 
 const forbidden = (error: string): ApiError => ({ error, code: 'FORBIDDEN' });
 const BRIDGE_REFUSED = forbidden('Bridge not paired');
+const STRAY_UPGRADE = forbidden('WebSocket not served here');
 const NOT_ON_THIS_NETWORK: ApiError = { error: 'Not on this network', code: 'NOT_ON_THIS_NETWORK' };
 
 /** True for the JSON API's paths (`/api`, `/api/...`, `/api?...`). */
 export const isApiPath = (url: string): boolean => /^\/api(?:[/?]|$)/.test(url);
+
+/** The one route that takes a WebSocket: PostShelf Bridge's socket. */
+export const BRIDGE_SOCKET_PATH = '/api/bridge';
 
 /** True exactly for the PostShelf Bridge's paths, `/api/bridge` (the WebSocket) and `/api/bridge/check`, with any query. */
 export const isBridgePath = (url: string): boolean => /^\/api\/bridge(?:\/check)?(?:\?|$)/.test(url);
@@ -122,6 +126,12 @@ const MAC_ONLY: NetworkLookup = { isName: () => false, serves: () => true };
  *   The check refuses any Origin but the paired extension's, and takes a request that has none on the code alone (P39:
  *   Chrome may send the extension's fetch without one, and a web page cannot). The Host check still applies, and every
  *   other path keeps the rules above unchanged.
+ * - A WebSocket handshake (any request that came as an HTTP upgrade) is refused with a 403 before it is upgraded,
+ *   unless the route it reached is the bridge socket's. Otherwise `@fastify/websocket` would complete the handshake on
+ *   every route that answers a GET (the app shell, static files, the API) and only then close the socket, leaving `ws`
+ *   to read frames from it during the close; with phone access on, from the network. The answer is the same for
+ *   every other path, existing or not, so it tells nothing about which routes exist (A11). A handshake to a path the
+ *   router cannot decode never gets here: `answerUnroutable` refuses it, and closes it.
  */
 export function registerSecurity(
   app: FastifyInstance,
@@ -171,6 +181,9 @@ export function registerSecurity(
     const mac = config.lan ? lan.lookup() : MAC_ONLY;
     if (!mac.serves(req.socket.remoteAddress)) return reply.code(403).send(NOT_ON_THIS_NETWORK);
     if (!hostAllowed(mac.isName, req.headers.host ?? '')) return reply.code(403).send(forbidden('Unexpected Host header'));
+    // `req.ws` is the plugin's mark for a request that came as an upgrade (its hook runs before this one). The route is
+    // the one the router matched, so an encoded path that reaches the socket counts, and `/api/bridge/check` does not.
+    if (req.ws && req.routeOptions.url !== BRIDGE_SOCKET_PATH) return reply.code(403).send(STRAY_UPGRADE);
     const bridge = routedTo(req, isBridgePath);
     if (bridge) {
       if (!bridgeAllowed(req)) return reply.code(403).send(BRIDGE_REFUSED);

@@ -3,6 +3,7 @@ import fastifyWebsocket from '@fastify/websocket';
 import { fastify } from 'fastify';
 import type { FastifyInstance, RouteOptions } from 'fastify';
 import { existsSync } from 'node:fs';
+import type { Socket } from 'node:net';
 import { join } from 'node:path';
 import type { Database } from 'node:sqlite';
 import { MAX_UPLOAD_BYTES } from '../../../shared/limits.ts';
@@ -18,6 +19,7 @@ import { registerAuthGuard } from './authGuard.ts';
 import { registerCompression } from './compress.ts';
 import { registerErrorHandling } from './errors.ts';
 import type { ApiError } from './errors.ts';
+import { answerUnroutable } from './errors.ts';
 import { eventRoutes } from './events.ts';
 import { authRoutes } from './routes/auth.ts';
 import { BRIDGE_SOCKET_OPTIONS, bridgeGuard, bridgeRoutes } from './routes/bridge.ts';
@@ -89,11 +91,20 @@ export async function buildApp({
     // hook, the lock's guard included, so a locked server would tell which routes exist (A11). Node's header limit
     // already bounds the request line, no route matches by a regex, and every route checks its parameters itself.
     routerOptions: { maxParamLength: Number.MAX_SAFE_INTEGER },
+    // A path the router cannot decode is answered before every hook: a WebSocket handshake to one is closed after it.
+    frameworkErrors: answerUnroutable,
   });
   if (onRoute) app.addHook('onRoute', onRoute);
   // Registered before the security guard, so that its own hook has marked a WebSocket handshake by the time the
   // guard refuses one: the plugin then destroys the refused socket once the 403 is sent.
   await app.register(fastifyWebsocket, BRIDGE_SOCKET_OPTIONS);
+  // Before the plugin's own listener: a handshake that arrives while its connection still has a response on the way
+  // (pipelined behind a request, or behind an open event stream) cannot be answered, as the plugin cannot give it the
+  // socket. The plugin only logs that, and no hook or clean-up ever sees the request, so the socket, which no parser
+  // reads any more, would stay open until the server stops (and keep `close()` waiting). It is dropped instead.
+  app.server.prependListener('upgrade', (_req, socket: Socket & { _httpMessage?: unknown }) => {
+    if (socket._httpMessage) socket.destroy();
+  });
   registerSecurity(app, config, bridgeGuard(db), auth, network);
   // After the security hook, so that the Host, cross-site, CSRF and Origin checks still come first.
   registerAuthGuard(app, auth);
